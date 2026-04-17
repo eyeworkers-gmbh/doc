@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace GeorgRinger\Doc\Widgets\Provider;
 
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Dashboard\Widgets\ButtonProviderInterface;
 
 /**
@@ -14,15 +13,8 @@ use TYPO3\CMS\Dashboard\Widgets\ButtonProviderInterface;
  */
 class ExtDocButtonProvider implements ButtonProviderInterface
 {
-    /**
-     * @var string
-     */
-    private $title;
-
-    /**
-     * @var string
-     */
-    private $target;
+    private string $title;
+    private string $target;
 
     public function __construct(string $title, string $target = '')
     {
@@ -38,7 +30,7 @@ class ExtDocButtonProvider implements ButtonProviderInterface
     public function getLink(): string
     {
         if (ExtensionManagementUtility::isLoaded('doc')) {
-            return 'javascript:top.goToModule(' . GeneralUtility::quoteJSvalue('help_doc') . ');';
+            return 'javascript:top.goToModule(' . json_encode('help_doc') . ');';
         }
 
         return '';
